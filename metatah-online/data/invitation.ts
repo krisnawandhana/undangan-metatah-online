@@ -28,8 +28,8 @@ export const invitationData: InvitationData = {
   venue: {
     name: "Kediaman Keluarga I Wayan Sudarma",
     address:
-      "Jl. Raya Peliatan No. 18, Banjar Tegal, Desa Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali",
-    mapsQuery: "Peliatan, Ubud, Gianyar, Bali",
+      "Br.Dinas Kalibukbuk, Gg. Kemuning, Kec. Anturan, Buleleng, Buleleng Regency, Bali 81119",
+    mapsQuery: "mdf corner",
   },
   // Order matters for the masonry columns: pairing portrait + landscape and
   // square + square keeps the three desktop columns at an even height.
