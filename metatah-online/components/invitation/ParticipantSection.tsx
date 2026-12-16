@@ -4,9 +4,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 import type { InvitationData } from "@/types/invitation";
 
-type Props = Pick<InvitationData, "participants" | "family">;
+type Props = Pick<InvitationData, "participants">;
 
-export function ParticipantSection({ participants, family }: Props) {
+export function ParticipantSection({ participants }: Props) {
   const count = participants.length;
 
   return (
@@ -23,7 +23,7 @@ export function ParticipantSection({ participants, family }: Props) {
           )}
         >
           {participants.map((p, i) => (
-            <ParticipantCard key={p.name} index={i} participant={p} parents={p.parents ?? family} />
+            <ParticipantCard key={`${p.name}-${i}`} index={i} participant={p} />
           ))}
         </div>
       </Container>

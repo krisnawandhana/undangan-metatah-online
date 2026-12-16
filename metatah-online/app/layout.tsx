@@ -17,7 +17,7 @@ const lato = Lato({
   weight: ["400", "700"],
 });
 
-const names = invitationData.participants.map((p) => p.nickname).join(" & ");
+const names = invitationData.family.familyName;
 
 const title = `Undangan Metatah · ${names}`;
 const description = `${formatEventDate(invitationData.event)} · ${invitationData.venue.name}. ${invitationData.event.description}`;

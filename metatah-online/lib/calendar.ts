@@ -1,7 +1,7 @@
 import type { InvitationData } from "@/types/invitation";
 import { getEventEnd, getEventStart } from "@/lib/datetime";
 
-/** 2027-01-15T01:00:00.000Z → 20270115T010000Z */
+/** 2026-12-30T01:00:00.000Z → 20261230T010000Z */
 function toCalendarStamp(date: Date): string {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 }

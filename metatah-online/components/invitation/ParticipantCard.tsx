@@ -1,23 +1,23 @@
 import Image from "next/image";
 import { PatraFlourish } from "@/components/ornaments/Patra";
 import { cn, getInitials, toOrdinal } from "@/lib/utils";
-import type { Parents, Participant } from "@/types/invitation";
+import type { Participant } from "@/types/invitation";
 
 type Props = {
   participant: Participant;
-  parents: Parents;
   /** Position in the grid, used to offset the reveal on wide screens. */
   index?: number;
 };
 
-export function ParticipantCard({ participant, parents, index = 0 }: Props) {
-  const { name, gender, birthOrder, photo, message } = participant;
-  const label = gender === "putra" ? "Putra" : "Putri";
+export function ParticipantCard({ participant, index = 0 }: Props) {
+  const { name, gender, birthOrder, parents, photo, photoPosition, message } = participant;
+  const label = gender === "putra" ? "Putra" : gender === "putri" ? "Putri" : "Anak";
+  const { father, mother } = parents;
 
   return (
     <article
       data-reveal-sequence
-      data-reveal-delay={String(index * 0.15)}
+      data-reveal-delay={String((index % 3) * 0.15)}
       className="flex flex-col items-center text-center"
     >
       {/* Portrait: notched frame with an offset gold outline behind it */}
@@ -31,6 +31,7 @@ export function ParticipantCard({ participant, parents, index = 0 }: Props) {
               fill
               sizes="(max-width: 640px) 90vw, 320px"
               className="object-cover"
+              style={{ objectPosition: photoPosition }}
             />
           ) : (
             <PortraitPlaceholder name={name} />
@@ -42,16 +43,23 @@ export function ParticipantCard({ participant, parents, index = 0 }: Props) {
         {name}
       </h3>
 
-      <div data-reveal-step>
-        <p className="mt-4 text-[0.9375rem] text-brown-soft">
-          {label} {toOrdinal(birthOrder)} dari
-        </p>
-        <p className="mt-1 font-serif text-xl leading-snug">
-          Bapak {parents.father}
-          <br />
-          <span className="text-gold-ink">&amp;</span> Ibu {parents.mother}
-        </p>
-      </div>
+      {(father || mother) && (
+        <div data-reveal-step>
+          <p className="mt-4 text-[0.9375rem] text-brown-soft">
+            {label}{birthOrder ? ` ${toOrdinal(birthOrder)}` : ""} dari
+          </p>
+          <p className="mt-1 font-serif text-xl leading-snug">
+            {father && `Bapak ${father}`}
+            {father && mother && (
+              <>
+                <br />
+                <span className="text-gold-ink">&amp;</span>{" "}
+              </>
+            )}
+            {mother && `Ibu ${mother}`}
+          </p>
+        </div>
+      )}
 
       {message && (
         <blockquote

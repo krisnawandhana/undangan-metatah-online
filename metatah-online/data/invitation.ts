@@ -1,3 +1,4 @@
+import { participants } from "@/data/participants";
 import type { InvitationData } from "@/types/invitation";
 
 /**
@@ -11,8 +12,8 @@ export const invitationData: InvitationData = {
     title: "Upacara Manusa Yadnya Metatah",
     ceremony: "Upacara Manusa Yadnya Metatah (Mepandes)",
     subtitle: "Metatah / Mepandes",
-    date: "2027-01-15",
-    startTime: "09:00",
+    date: "2026-12-30",
+    startTime: "13:00",
     endTime: "13:00",
     timezone: "Asia/Makassar",
     utcOffset: "+08:00",
@@ -21,26 +22,9 @@ export const invitationData: InvitationData = {
       "Mohon doa restu pada Upacara Manusa Yadnya Metatah (Mepandes) putra-putri kami.",
   },
   family: {
-    familyName: "Keluarga Besar",
-    father: "I Wayan Sudarma",
-    mother: "Ni Made Sriani",
+    familyName: "Keluarga Besar PGSDT Kalibukbuk",
   },
-  participants: [
-    {
-      name: "I Putu Agus Mahendra",
-      nickname: "Putu Agus",
-      gender: "putra",
-      birthOrder: 1,
-      message: "Semoga langkah ini menuntun kami menjadi pribadi yang lebih bijaksana.",
-    },
-    {
-      name: "Ni Kadek Ayu Lestari",
-      nickname: "Kadek Ayu",
-      gender: "putri",
-      birthOrder: 2,
-      message: "Terima kasih atas doa dan kehadiran yang menguatkan kami.",
-    },
-  ],
+  participants,
   venue: {
     name: "Kediaman Keluarga I Wayan Sudarma",
     address:
@@ -50,9 +34,9 @@ export const invitationData: InvitationData = {
   // Order matters for the masonry columns: pairing portrait + landscape and
   // square + square keeps the three desktop columns at an even height.
   gallery: [
-    { alt: "Potret Putu Agus dengan busana adat Bali", orientation: "portrait" },
+    { alt: "Potret anggota keluarga dengan busana adat Bali", orientation: "portrait" },
     { alt: "Keluarga berkumpul di halaman merajan", orientation: "landscape" },
-    { alt: "Potret Kadek Ayu dengan busana adat Bali", orientation: "portrait" },
+    { alt: "Potret anggota keluarga dengan busana adat Bali", orientation: "portrait" },
     { alt: "Kebersamaan kakak dan adik", orientation: "landscape" },
     { alt: "Persiapan banten untuk upacara", orientation: "square" },
     { alt: "Detail ukiran di pintu kori rumah", orientation: "square" },

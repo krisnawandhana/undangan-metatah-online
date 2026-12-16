@@ -7,14 +7,15 @@ export type Parents = {
 
 export type Participant = {
   name: string;
-  /** Short name used on the cover, e.g. "Putu Agus". */
-  nickname: string;
-  gender: Gender;
-  birthOrder: number;
+  /** Empty shows the neutral "Anak dari". */
+  gender: Gender | "";
+  /** Omit to show just "Putra dari" / "Putri dari". */
+  birthOrder?: number;
   photo?: string;
+  /** CSS object-position, for photos whose face is off-centre. */
+  photoPosition?: string;
   message?: string;
-  /** Override when a participant has different parents (e.g. a joint ceremony). */
-  parents?: Parents;
+  parents: Parents;
 };
 
 export type GalleryImage = {
@@ -49,7 +50,8 @@ export type InvitationData = {
     timezoneLabel: string;
     description: string;
   };
-  family: Parents & {
+  family: {
+    /** Host of the joint ceremony; shown on the cover and closing. */
     familyName: string;
   };
   participants: Participant[];

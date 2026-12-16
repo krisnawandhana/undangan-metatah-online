@@ -12,7 +12,7 @@ import type { InvitationData } from "@/types/invitation";
 
 const event: InvitationData["event"] = {
   ...invitationData.event,
-  date: "2027-01-15",
+  date: "2026-12-30",
   startTime: "09:00",
   endTime: "13:00",
   timezone: "Asia/Makassar",
@@ -28,22 +28,22 @@ afterAll(() => {
 
 describe("event instants", () => {
   test("09:00 WITA is 01:00 UTC", () => {
-    expect(getEventStart(event).toISOString()).toBe("2027-01-15T01:00:00.000Z");
-    expect(getEventEnd(event).toISOString()).toBe("2027-01-15T05:00:00.000Z");
+    expect(getEventStart(event).toISOString()).toBe("2026-12-30T01:00:00.000Z");
+    expect(getEventEnd(event).toISOString()).toBe("2026-12-30T05:00:00.000Z");
   });
 
   test.each(GUEST_ZONES)("same instant and label when the guest is in %s", (zone) => {
     process.env.TZ = zone;
-    expect(getEventStart(event).getTime()).toBe(Date.UTC(2027, 0, 15, 1, 0, 0));
-    expect(formatEventDate(event)).toBe("Jumat, 15 Januari 2027");
+    expect(getEventStart(event).getTime()).toBe(Date.UTC(2026, 11, 30, 1, 0, 0));
+    expect(formatEventDate(event)).toBe("Rabu, 30 Desember 2026");
   });
 
   test("an early-morning ceremony keeps its Bali date even though UTC is the day before", () => {
     const dawn = { ...event, startTime: "00:30" };
-    expect(getEventStart(dawn).toISOString()).toBe("2027-01-14T16:30:00.000Z");
+    expect(getEventStart(dawn).toISOString()).toBe("2026-12-29T16:30:00.000Z");
     for (const zone of GUEST_ZONES) {
       process.env.TZ = zone;
-      expect(formatEventDate(dawn)).toBe("Jumat, 15 Januari 2027");
+      expect(formatEventDate(dawn)).toBe("Rabu, 30 Desember 2026");
     }
   });
 
@@ -66,7 +66,7 @@ describe("Google Calendar URL", () => {
   });
 
   test("uses UTC timestamps for start/end and the venue timezone", () => {
-    expect(url.searchParams.get("dates")).toBe("20270115T010000Z/20270115T050000Z");
+    expect(url.searchParams.get("dates")).toBe("20261230T010000Z/20261230T050000Z");
     expect(url.searchParams.get("ctz")).toBe("Asia/Makassar");
   });
 

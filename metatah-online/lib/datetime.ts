@@ -18,7 +18,7 @@ export function getEventEnd(event: EventInfo): Date {
   return toVenueInstant(event.date, event.endTime, event.utcOffset);
 }
 
-/** "Jumat, 15 Januari 2027" — always shown in the venue's timezone. */
+/** "Rabu, 30 Desember 2026" — always shown in the venue's timezone. */
 export function formatEventDate(event: EventInfo): string {
   return new Intl.DateTimeFormat("id-ID", {
     timeZone: event.timezone,
@@ -29,7 +29,7 @@ export function formatEventDate(event: EventInfo): string {
   }).format(getEventStart(event));
 }
 
-/** "15 · 01 · 2027" for compact display on the cover. */
+/** "30 · 12 · 2026" for compact display on the cover. */
 export function formatEventDateCompact(event: EventInfo): string {
   const [year, month, day] = event.date.split("-");
   return `${day} · ${month} · ${year}`;

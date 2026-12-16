@@ -77,7 +77,7 @@ const seed: Omit<Wish, "id">[] = [
     attendance: "hadir",
     guests: 4,
     message:
-      "Rahajeng! Semoga upacara berjalan lancar dan Putu Agus serta Kadek Ayu senantiasa dalam lindungan Ida Sang Hyang Widhi Wasa.",
+      "Rahajeng! Semoga upacara berjalan lancar dan Keluarga Besar PGSDT Kalibukbuk senantiasa dalam lindungan Ida Sang Hyang Widhi Wasa.",
     createdAt: "2026-11-20T10:12:00+08:00",
   },
   {

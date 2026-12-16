@@ -44,12 +44,7 @@ export function ClosingSection({ copy, family }: Props) {
 
         <div data-reveal data-reveal-delay="0.25" className="mx-auto mt-14 max-w-[24rem] border-y border-line py-10">
           <p className="text-sm text-brown-soft">Kami yang berbahagia,</p>
-          <p className="eyebrow mt-5 text-terracotta-ink">{family.familyName}</p>
-          <p className="mt-3 font-serif text-[1.75rem] leading-snug font-medium">
-            Bapak {family.father}
-            <br />
-            <span className="text-gold-ink">&amp;</span> Ibu {family.mother}
-          </p>
+          <p className="mt-3 font-serif text-[1.75rem] leading-snug font-medium">{family.familyName}</p>
         </div>
 
         <a

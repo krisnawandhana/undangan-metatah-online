@@ -60,8 +60,8 @@ const toArrayBuffer = (b64: string) => {
 
 export default async function Image() {
   const [medium, italic] = (await loadFonts()).map(toArrayBuffer);
-  const { event, participants } = invitationData;
-  const names = participants.map((p) => p.nickname).join(" & ");
+  const { event, family } = invitationData;
+  const names = family.familyName;
 
   return new ImageResponse(
     (
