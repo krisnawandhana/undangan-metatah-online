@@ -26,9 +26,9 @@ export const invitationData: InvitationData = {
   },
   participants,
   venue: {
-    name: "Kediaman Keluarga I Wayan Sudarma",
+    name: "Kediaman Keluarga Gede Suka",
     address:
-      "Br.Dinas Kalibukbuk, Gg. Kemuning, Kec. Anturan, Buleleng, Buleleng Regency, Bali 81119",
+      "Gg. Kemuning, Br. Dinas Kalibukbuk, Desa Kalibukbuk, Kec. Buleleng, Kab. Buleleng, Bali",
     mapsQuery: "mdf corner",
   },
   // Order matters for the masonry columns: pairing portrait + landscape and
