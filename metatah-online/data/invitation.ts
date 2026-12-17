@@ -7,7 +7,7 @@ import type { InvitationData } from "@/types/invitation";
  * family's real details. Components never hardcode any of this.
  */
 export const invitationData: InvitationData = {
-  id: "metatah-sudarma-2027",
+  id: "metatah-keluarga-besar-pgsdt-kalibukbuk",
   event: {
     title: "Upacara Manusa Yadnya Metatah",
     ceremony: "Upacara Manusa Yadnya Metatah (Mepandes)",

@@ -16,10 +16,10 @@ export function ParticipantSection({ participants }: Props) {
 
         <div
           className={cn(
-            "mx-auto mt-16 grid gap-x-10 gap-y-20 sm:mt-20",
+            "mx-auto mt-16 grid gap-x-5 gap-y-12 sm:mt-20 sm:gap-x-10 sm:gap-y-20",
             count === 1 && "max-w-[22rem]",
             count === 2 && "max-w-[46rem] sm:grid-cols-2",
-            count >= 3 && "sm:grid-cols-2 lg:grid-cols-3",
+            count >= 3 && "grid-cols-3 sm:grid-cols-2 lg:grid-cols-3",
           )}
         >
           {participants.map((p, i) => (

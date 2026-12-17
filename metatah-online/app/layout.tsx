@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Lato } from "next/font/google";
 import { invitationData } from "@/data/invitation";
-import { formatEventDate } from "@/lib/datetime";
+import { formatEventDate, formatEventTime } from "@/lib/datetime";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -19,15 +19,28 @@ const lato = Lato({
 
 const names = invitationData.family.familyName;
 
+const { event, venue } = invitationData;
+
 const title = `Undangan Metatah · ${names}`;
-const description = `${formatEventDate(invitationData.event)} · ${invitationData.venue.name}. ${invitationData.event.description}`;
+// Reads as a personal invitation in the WhatsApp/Telegram card (~2 lines).
+const description = `Kami mengundang Anda pada ${event.ceremony}: ${formatEventDate(event)}, pukul ${formatEventTime(event.startTime)} ${event.timezoneLabel}, ${venue.name}. Mohon doa restu.`;
+
+// Absolute base for og:image. A missing SITE_URL must never leave localhost in
+// the preview, so fall back to the host the platform serves the site from.
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
+  "http://localhost:3000";
 
 export const metadata: Metadata = {
-  // Absolute URLs for og:image. Set SITE_URL to the public domain in production.
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title,
   description,
-  openGraph: { title, description, locale: "id_ID", type: "website" },
+  applicationName: "Undangan Metatah",
+  // "/" so personal links (?to=Nama) share one canonical URL and one preview.
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Undangan Metatah", locale: "id_ID", type: "website" },
   twitter: { card: "summary_large_image", title, description },
   // A private family invitation: keep it out of search results.
   robots: { index: false, follow: false },

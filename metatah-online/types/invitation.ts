@@ -14,6 +14,14 @@ export type Participant = {
   photo?: string;
   /** CSS object-position, for photos whose face is off-centre. */
   photoPosition?: string;
+  /**
+   * Phones only (circle): puts the head just above the centre of the circle (like a profile avatar).
+   * x, y = centre of the head as a fraction (0–1) of the photo's width/height;
+   * zoom = 1 fills the circle's width, larger crops in tighter.
+   */
+  photoFocus?: { x: number; y: number; zoom?: number };
+  /** Backdrop image behind a transparent (cut-out) photo. */
+  photoBackground?: string;
   message?: string;
   parents: Parents;
 };
