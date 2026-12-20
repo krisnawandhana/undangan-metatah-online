@@ -61,9 +61,9 @@ export const participants: Participant[] = [
     name: "Kadek Gian Murti Wijayanti",
     gender: "",
     parents: { father: "Made Mangku Suarnawa", mother: "" },
-    photo: "/people/kadek-gian.png",
-    photoFocus: { x: 0.42, y: 0.31, zoom: 1 },
-    photoPosition: "50% 12%",
+    photo: "/people/kadek-gian2.png",
+    photoFocus: { x: 0.49, y: 0.30, zoom: 2.5 },
+    photoPosition: "49% 50%",
   },
   {
     name: "Kadek Krisna Saputra",
